@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Birthday Audit Report</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap");
+
+      body {
+        margin: 0;
+        padding: 2rem;
+        background: #f4f7fb;
+        font-family: "Roboto Mono", monospace;
+        color: #1a2a6c;
+        display: flex;
+        justify-content: center;
+      }
+
+      #report {
+        background: white;
+        border: 3px solid #1a2a6c;
+        border-radius: 12px;
+        width: 600px;
+        box-shadow: 0 8px 20px rgb(26 42 108 / 0.2);
+        padding: 2rem 3rem;
+        position: relative;
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-weight: 700;
+        font-size: 2rem;
+        letter-spacing: 1.5px;
+        border-bottom: 3px solid #1a2a6c;
+        padding-bottom: 0.3rem;
+      }
+
+      .section-title {
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-top: 1.8rem;
+        margin-bottom: 0.7rem;
+        border-bottom: 1.5px dashed #1a2a6c;
+        padding-bottom: 0.2rem;
+      }
+
+      .checklist {
+        list-style: none;
+        padding-left: 0;
+        font-size: 1rem;
+      }
+
+      .checklist li {
+        margin-bottom: 0.6rem;
+      }
+
+      .checklist li span {
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin-right: 0.6rem;
+        vertical-align: middle;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      th,
+      td {
+        border: 1px solid #1a2a6c;
+        padding: 0.6rem 0.8rem;
+        text-align: center;
+      }
+
+      th {
+        background: #1a2a6c;
+        color: white;
+        letter-spacing: 0.05em;
+      }
+
+      /* Score bar */
+      .score-bar {
+        background: #e0e6f1;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 24px;
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+
+      .score-fill {
+        background: #26418f;
+        height: 100%;
+        width: 0;
+        transition: width 2.5s ease-out;
+      }
+
+      /* Approved stamp */
+      #stamp {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: #2a7f62;
+        font-weight: 900;
+        font-size: 3.8rem;
+        opacity: 0;
+        border: 5px solid #2a7f62;
+        padding: 10px 30px;
+        transform: rotate(-15deg);
+        user-select: none;
+        box-shadow: 0 0 15px #2a7f62;
+      }
+
+      #stamp.show {
+        opacity: 0.85;
+        animation: popIn 0.7s forwards;
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0.1) rotate(-15deg);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(1.2) rotate(-15deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(-15deg);
+          opacity: 0.85;
+        }
+      }
+
+      /* Fade in animation */
+      .fade-in {
+        opacity: 0;
+        animation: fadeIn ease forwards;
+        animation-duration: 1s;
+      }
+
+      .delay-1 {
+        animation-delay: 0.5s;
+      }
+      .delay-2 {
+        animation-delay: 1.2s;
+      }
+      .delay-3 {
+        animation-delay: 1.8s;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Footer */
+      #footer {
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        font-style: italic;
+        text-align: center;
+        color: #425a7f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="report" role="main" aria-label="Laporan Audit Ulang Tahun">
+      <h1 class="fade-in delay-1">AUDIT ULANG TAHUN 2025</h1>
+
+      <p class="fade-in delay-1" style="font-style: italic; margin-bottom: 1rem">
+        Klien: <strong>Fadhila Salsabila Ahda</strong><br />
+        Tanggal Audit: <strong>5 Oktober 2025</strong>
+      </p>
+
+      <div class="section-title fade-in delay-2">REVIEW AUDITOR</div>
+      <p class="fade-in delay-2" style="line-height: 1.4">
+        Selamat ulang tahun, Fadhila! Laporan kami menunjukkan bahwa kamu berhasil menjaga keseimbangan sempurna antara <strong>aset</strong> dan <strong>kewajiban</strong> hidup dengan <em>tingkat kebahagiaan tinggi</em>. Teruslah
+        berkembang, berani bermimpi, dan capai target-target baru!
+      </p>
+
+      <div class="section-title fade-in delay-3">KONDISI KESEHATAN & SUKSES</div>
+
+      <table class="fade-in delay-3" aria-describedby="table-desc">
+        <caption id="table-desc" style="caption-side: bottom; text-align: center; font-style: italic; font-size: 0.85rem">
+          Persentase pencapaian berbagai aspek penting.
+        </caption>
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Skor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kesehatan</td>
+            <td>
+              <div class="score-bar">
+                <div id="healthBar" class="score-fill"></div>
+              </div>
+              <span id="healthText">0%</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Kebahagiaan</td>
+            <td>
+              <div class="score-bar">
+                <div id="happyBar" class="score-fill"></div>
+              </div>
+              <span id="happyText">0%</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Keberhasilan Karier</td>
+            <td>
+              <div class="score-bar">
+                <div id="careerBar" class="score-fill"></div>
+              </div>
+              <span id="careerText">0%</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-title fade-in delay-3">CHECKLIST ULANG TAHUN</div>
+      <ul class="checklist fade-in delay-3" aria-label="Checklist ulang tahun">
+        <li><span>☑️</span> Senyum setiap hari</li>
+        <li><span>☑️</span> Target tercapai</li>
+        <li><span>☑️</span> Support keluarga & teman</li>
+        <li><span>☑️</span> Belajar hal baru terus</li>
+        <li><span>☐</span> Stress tidak boleh masuk!</li>
+      </ul>
+
+      <div id="stamp" aria-hidden="true">APPROVED</div>
+
+      <div id="footer" class="fade-in delay-3">&copy; 2025 Birthday Audit Report - Powered by Akuntansi Kreatif</div>
+    </div>
+
+    <script>
+      const healthBar = document.getElementById("healthBar");
+      const happyBar = document.getElementById("happyBar");
+      const careerBar = document.getElementById("careerBar");
+      const healthText = document.getElementById("healthText");
+      const happyText = document.getElementById("happyText");
+      const careerText = document.getElementById("careerText");
+      const stamp = document.getElementById("stamp");
+
+      // Target skor
+      const scores = {
+        health: 92,
+        happy: 98,
+        career: 95,
+      };
+
+      function animateScore(bar, text, target, duration = 2000) {
+        let start = null;
+        function step(timestamp) {
+          if (!start) start = timestamp;
+          const progress = timestamp - start;
+          const percent = Math.min(Math.floor((progress / duration) * target), target);
+          bar.style.width = percent + "%";
+          text.textContent = percent + "%";
+          if (progress < duration) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      animateScore(healthBar, healthText, scores.health);
+      animateScore(happyBar, happyText, scores.happy, 2300);
+      animateScore(careerBar, careerText, scores.career, 2500);
+
+      // Tampilkan stamp setelah animasi selesai (~2.7s)
+      setTimeout(() => {
+        stamp.classList.add("show");
+      }, 2700);
+    </script>
+  </body>
+</html>
